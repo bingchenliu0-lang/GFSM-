@@ -347,6 +347,23 @@
     .pager-current { font-size: 29px; font-weight: 800; }
     .pager-total { color: var(--muted); font-size: 17px; }
 
+    .mobile-nav { display: none; }
+
+    .mobile-nav button {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(16, 30, 42, 0.94);
+      color: var(--text);
+      font: 700 28px/1 system-ui, sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      touch-action: manipulation;
+    }
+
+    .mobile-nav button:active { transform: scale(0.94); }
+    .mobile-nav button:disabled { opacity: 0.3; }
+
     .progress {
       position: fixed;
       inset: auto 0 0 0;
@@ -381,7 +398,7 @@
         gap: 16px;
         padding: calc(20px + env(safe-area-inset-top))
           calc(18px + env(safe-area-inset-right))
-          calc(64px + env(safe-area-inset-bottom))
+          calc(82px + env(safe-area-inset-bottom))
           calc(18px + env(safe-area-inset-left));
       }
 
@@ -407,12 +424,15 @@
       .status { min-width: 0; }
       .note { padding: 14px 16px; font-size: 16px; }
       .source { font-size: 13px; }
-      .hint {
-        left: calc(14px + env(safe-area-inset-left));
-        bottom: calc(18px + env(safe-area-inset-bottom));
-        max-width: calc(100% - 105px);
-        font-size: 11px;
-        letter-spacing: 0;
+      .hint { display: none; }
+      .mobile-nav {
+        position: fixed;
+        left: 50%;
+        bottom: calc(11px + env(safe-area-inset-bottom));
+        z-index: 11;
+        display: flex;
+        gap: 12px;
+        transform: translateX(-50%);
       }
       .pager {
         right: calc(14px + env(safe-area-inset-right));
@@ -889,6 +909,10 @@
   </main>
 
   <div class="hint" aria-hidden="true">← → / 滚轮翻页 · 手机左右滑动</div>
+  <nav class="mobile-nav" aria-label="幻灯片翻页">
+    <button type="button" id="prevPage" aria-label="上一页">‹</button>
+    <button type="button" id="nextPage" aria-label="下一页">›</button>
+  </nav>
   <div class="pager" aria-label="当前页码"><span class="pager-current" id="currentPage">1</span><span class="pager-total" id="totalPages">/ 24</span></div>
   <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
@@ -899,6 +923,8 @@
       const currentPage = document.getElementById('currentPage');
       const totalPages = document.getElementById('totalPages');
       const progressBar = document.getElementById('progressBar');
+      const prevPage = document.getElementById('prevPage');
+      const nextPage = document.getElementById('nextPage');
       let index = 0;
 
       const hashMatch = location.hash.match(/^#slide-(\d+)$/);
@@ -914,6 +940,8 @@
         currentPage.textContent = String(index + 1);
         totalPages.textContent = `/ ${slides.length}`;
         progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+        prevPage.disabled = index === 0;
+        nextPage.disabled = index === slides.length - 1;
         history.replaceState(null, '', `#slide-${index + 1}`);
         slides[index].scrollTop = 0;
       }
@@ -963,62 +991,75 @@
       let swipe = null;
       let suppressClick = false;
 
-      deck.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      function findTouch(touches, identifier) {
+        return Array.from(touches).find((touch) => touch.identifier === identifier);
+      }
+
+      deck.addEventListener('touchstart', (event) => {
+        if (event.touches.length !== 1) {
+          swipe = null;
+          return;
+        }
+        const touch = event.touches[0];
         swipe = {
-          pointerId: event.pointerId,
-          startX: event.clientX,
-          startY: event.clientY,
+          identifier: touch.identifier,
+          startX: touch.clientX,
+          startY: touch.clientY,
           startedAt: performance.now(),
-          horizontal: false
+          direction: null
         };
-      });
+      }, { passive: true });
 
-      deck.addEventListener('pointermove', (event) => {
-        if (!swipe || event.pointerId !== swipe.pointerId) return;
+      deck.addEventListener('touchmove', (event) => {
+        if (!swipe) return;
+        const touch = findTouch(event.touches, swipe.identifier);
+        if (!touch) return;
 
-        const deltaX = event.clientX - swipe.startX;
-        const deltaY = event.clientY - swipe.startY;
-        if (!swipe.horizontal) {
+        const deltaX = touch.clientX - swipe.startX;
+        const deltaY = touch.clientY - swipe.startY;
+        if (!swipe.direction) {
           if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
-          if (Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) {
-            swipe = null;
-            return;
-          }
-          swipe.horizontal = true;
-          deck.setPointerCapture?.(event.pointerId);
+          swipe.direction = Math.abs(deltaX) > Math.abs(deltaY) * 1.15 ? 'horizontal' : 'vertical';
         }
 
-        event.preventDefault();
+        if (swipe.direction === 'horizontal') event.preventDefault();
       }, { passive: false });
 
-      deck.addEventListener('pointerup', (event) => {
-        if (!swipe || event.pointerId !== swipe.pointerId) return;
+      deck.addEventListener('touchend', (event) => {
+        if (!swipe) return;
+        const touch = findTouch(event.changedTouches, swipe.identifier);
+        if (!touch) {
+          swipe = null;
+          return;
+        }
 
-        const deltaX = event.clientX - swipe.startX;
-        const deltaY = event.clientY - swipe.startY;
+        const deltaX = touch.clientX - swipe.startX;
+        const deltaY = touch.clientY - swipe.startY;
         const elapsed = Math.max(1, performance.now() - swipe.startedAt);
         const velocity = Math.abs(deltaX) / elapsed;
         const threshold = Math.min(88, Math.max(50, innerWidth * 0.14));
-        const shouldTurn = swipe.horizontal
+        const shouldTurn = swipe.direction === 'horizontal'
           && Math.abs(deltaX) > Math.abs(deltaY) * 1.15
           && (Math.abs(deltaX) >= threshold || (Math.abs(deltaX) >= 24 && velocity >= 0.55));
 
-        if (swipe.horizontal) {
+        if (swipe.direction === 'horizontal') {
           event.preventDefault();
           suppressClick = true;
           setTimeout(() => { suppressClick = false; }, 0);
         }
         if (shouldTurn) show(index + (deltaX < 0 ? 1 : -1));
         swipe = null;
-      });
+      }, { passive: false });
 
-      deck.addEventListener('pointercancel', () => { swipe = null; });
+      deck.addEventListener('touchcancel', () => { swipe = null; });
       deck.addEventListener('click', (event) => {
         if (!suppressClick) return;
         event.preventDefault();
         event.stopPropagation();
       }, true);
+
+      prevPage.addEventListener('click', () => show(index - 1));
+      nextPage.addEventListener('click', () => show(index + 1));
 
       show(index);
     })();
