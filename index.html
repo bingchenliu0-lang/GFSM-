@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>食品安全课程要求与学习材料</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071018;
+      --surface: rgba(16, 30, 42, 0.88);
+      --surface-2: rgba(22, 43, 58, 0.78);
+      --text: #f4f8fb;
+      --muted: #a9bbc8;
+      --line: rgba(184, 218, 235, 0.2);
+      --accent: #66d9c5;
+      --accent-2: #7bb8ff;
+      --warning: #ffcb6b;
+      --danger: #ff8f8f;
+      --ok: #7ee2a8;
+      font-family: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(57, 148, 163, 0.17), transparent 31%),
+        radial-gradient(circle at 88% 80%, rgba(60, 105, 184, 0.15), transparent 34%),
+        linear-gradient(135deg, #061018 0%, #091723 52%, #071019 100%);
+    }
+
+    a {
+      color: #92d4ff;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover, a:focus-visible { color: #d4efff; }
+
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .slide {
+      --chapter: var(--accent);
+      position: absolute;
+      inset: 0;
+      display: none;
+      grid-template-rows: auto 1fr;
+      gap: clamp(18px, 3vh, 34px);
+      padding: clamp(34px, 5vw, 82px) clamp(34px, 7vw, 118px) clamp(62px, 8vh, 92px);
+      overflow: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      background:
+        linear-gradient(90deg, color-mix(in srgb, var(--chapter) 9%, transparent), transparent 28%),
+        radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--chapter) 9%, transparent), transparent 26%);
+    }
+
+    .slide.active {
+      display: grid;
+      animation: enter 220ms ease-out both;
+    }
+
+    .slide[data-chapter="FSN5T01"] { --chapter: #69d7c4; }
+    .slide[data-chapter="FSN5011"] { --chapter: #72b9ff; }
+    .slide[data-chapter="FSN5014"] { --chapter: #d3a6ff; }
+    .slide[data-chapter="FSN5015"] { --chapter: #ffbd74; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 12px;
+      color: var(--chapter);
+      font-size: clamp(15px, 1.4vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--chapter);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 1100px;
+      margin-bottom: 22px;
+      font-size: clamp(52px, 7vw, 112px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    h2 {
+      max-width: 1150px;
+      margin-bottom: 0;
+      font-size: clamp(38px, 5vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      color: var(--chapter);
+      font-size: clamp(23px, 2.25vw, 34px);
+      line-height: 1.18;
+    }
+
+    .subtitle {
+      max-width: 980px;
+      color: var(--muted);
+      font-size: clamp(22px, 2.6vw, 38px);
+      line-height: 1.45;
+    }
+
+    .chapter-code {
+      margin: auto 0 8px;
+      color: var(--chapter);
+      font-size: clamp(74px, 13vw, 190px);
+      font-weight: 800;
+      letter-spacing: -0.07em;
+      line-height: 0.9;
+    }
+
+    .chapter-title {
+      max-width: 1100px;
+      font-size: clamp(35px, 5vw, 76px);
+      line-height: 1.12;
+    }
+
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 30px;
+      color: var(--muted);
+      font-size: clamp(20px, 2vw, 30px);
+    }
+
+    .content {
+      align-self: start;
+      width: min(100%, 1320px);
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: clamp(16px, 2vw, 28px);
+      align-items: stretch;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .panel {
+      padding: clamp(20px, 2.25vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel strong { color: var(--text); }
+
+    .metric {
+      color: var(--chapter);
+      font-size: clamp(34px, 4vw, 62px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .metric-label {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: clamp(17px, 1.65vw, 24px);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 1.25em;
+      font-size: clamp(20px, 2vw, 31px);
+      line-height: 1.45;
+    }
+
+    li + li { margin-top: 0.45em; }
+    li::marker { color: var(--chapter); font-weight: 700; }
+
+    .compact {
+      font-size: clamp(17px, 1.62vw, 24px);
+      line-height: 1.42;
+    }
+
+    .compact li + li { margin-top: 0.35em; }
+
+    .topic-list {
+      counter-reset: topic;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .topic-list li {
+      counter-increment: topic;
+      position: relative;
+      min-height: 90px;
+      margin: 0;
+      padding: 18px 18px 18px 64px;
+      border-left: 3px solid var(--chapter);
+      background: rgba(15, 31, 43, 0.72);
+      font-size: clamp(18px, 1.7vw, 25px);
+      line-height: 1.35;
+    }
+
+    .topic-list li::before {
+      content: counter(topic, decimal-leading-zero);
+      position: absolute;
+      left: 14px;
+      top: 17px;
+      color: var(--chapter);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .topic-list strong { display: block; margin-bottom: 5px; }
+
+    .assessment {
+      display: grid;
+      gap: 13px;
+    }
+
+    .assessment-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 3fr auto;
+      gap: 18px;
+      align-items: center;
+      font-size: clamp(18px, 1.8vw, 27px);
+    }
+
+    .bar {
+      height: 14px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(185, 213, 229, 0.14);
+    }
+
+    .bar > span {
+      display: block;
+      width: var(--value);
+      height: 100%;
+      background: linear-gradient(90deg, var(--chapter), color-mix(in srgb, var(--chapter) 58%, white));
+    }
+
+    .material-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .material {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      border-left: 3px solid var(--chapter);
+      background: rgba(15, 31, 43, 0.72);
+      font-size: clamp(17px, 1.55vw, 23px);
+      line-height: 1.35;
+    }
+
+    .status {
+      min-width: 48px;
+      color: var(--ok);
+      font-weight: 800;
+    }
+
+    .status.print { color: var(--warning); }
+    .status.missing { color: var(--danger); }
+    .material-title { display: block; margin-bottom: 4px; font-weight: 750; }
+    .detail { color: var(--muted); }
+
+    .note {
+      padding: 18px 22px;
+      border-left: 5px solid var(--warning);
+      background: rgba(255, 203, 107, 0.09);
+      color: #ffe1a6;
+      font-size: clamp(18px, 1.8vw, 27px);
+      line-height: 1.45;
+    }
+
+    .ok-note {
+      border-left-color: var(--ok);
+      background: rgba(126, 226, 168, 0.08);
+      color: #c8f5d9;
+    }
+
+    .hint {
+      position: fixed;
+      left: clamp(22px, 3vw, 48px);
+      bottom: 24px;
+      z-index: 10;
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .pager {
+      position: fixed;
+      right: clamp(22px, 3vw, 48px);
+      bottom: 18px;
+      z-index: 10;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .pager-current { font-size: 29px; font-weight: 800; }
+    .pager-total { color: var(--muted); font-size: 17px; }
+
+    .progress {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 9;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width 180ms ease;
+    }
+
+    .source {
+      color: var(--muted);
+      font-size: clamp(14px, 1.3vw, 19px);
+    }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2, .topic-list { grid-template-columns: 1fr; }
+      .slide { padding-left: 34px; padding-right: 34px; }
+      .assessment-row { grid-template-columns: 1fr auto; }
+      .assessment-row .bar { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    @media (max-width: 600px) {
+      .slide {
+        gap: 16px;
+        padding: calc(20px + env(safe-area-inset-top))
+          calc(18px + env(safe-area-inset-right))
+          calc(64px + env(safe-area-inset-bottom))
+          calc(18px + env(safe-area-inset-left));
+      }
+
+      .eyebrow { gap: 8px; margin-bottom: 8px; font-size: 13px; }
+      .eyebrow::before { width: 28px; height: 3px; }
+      h1 { margin-bottom: 16px; font-size: clamp(38px, 12vw, 58px); }
+      h2 { font-size: clamp(28px, 8.5vw, 42px); line-height: 1.12; }
+      h3 { margin-bottom: 9px; font-size: clamp(20px, 6vw, 27px); }
+      .subtitle { font-size: clamp(18px, 5.4vw, 24px); line-height: 1.4; }
+      .chapter-code { font-size: clamp(52px, 19vw, 88px); }
+      .chapter-title { font-size: clamp(28px, 8.5vw, 42px); }
+      .chapter-meta { gap: 10px 18px; font-size: 17px; }
+      .panel { padding: 17px; border-radius: 15px; }
+      .metric { font-size: 38px; }
+      .metric-label { font-size: 16px; }
+      ul, ol { font-size: 17px; line-height: 1.42; }
+      .compact { font-size: 15px; }
+      .topic-list { gap: 12px; }
+      .topic-list li { min-height: 0; padding: 14px 14px 14px 52px; font-size: 16px; }
+      .topic-list li::before { left: 12px; top: 13px; font-size: 17px; }
+      .assessment-row { gap: 10px; font-size: 16px; }
+      .material { grid-template-columns: 1fr; gap: 5px; padding: 13px 14px; font-size: 15px; }
+      .status { min-width: 0; }
+      .note { padding: 14px 16px; font-size: 16px; }
+      .source { font-size: 13px; }
+      .hint {
+        left: calc(14px + env(safe-area-inset-left));
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        max-width: calc(100% - 105px);
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .pager {
+        right: calc(14px + env(safe-area-inset-right));
+        bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      .pager-current { font-size: 23px; }
+      .pager-total { font-size: 14px; }
+    }
+
+    @media (max-height: 700px) and (min-width: 601px) {
+      .slide { gap: 14px; padding-top: 26px; padding-bottom: 54px; }
+      .panel { padding: 18px 22px; }
+      .topic-list li { min-height: 70px; padding-top: 13px; padding-bottom: 13px; }
+      .topic-list li::before { top: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active { animation: none; }
+      .progress > span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck" aria-live="polite">
+    <section class="slide active" aria-label="封面">
+      <header>
+        <p class="eyebrow">PolyU · Global Food Safety</p>
+        <h1>课程要求与<br>学习材料</h1>
+        <p class="subtitle">四门课程班级版导读 · 先看怎么学与怎么考，再看书籍和免费资源</p>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>四个大章节</h3>
+          <ul class="compact">
+            <li>FSN5T01 / FSN5R07</li>
+            <li>FSN5011</li>
+            <li>FSN5014</li>
+            <li>FSN5015</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>材料获取原则</h3>
+          <ul class="compact">
+            <li>学校订阅电子书：先登录 PolyU OneSearch</li>
+            <li>开放获取：可直接合法阅读或下载</li>
+            <li>纸本：按索书号到馆或预约</li>
+            <li>不使用来源不明的教材 PDF</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 章节页">
+      <div class="content">
+        <p class="eyebrow">Chapter 01 · 1 credit</p>
+        <div class="chapter-code">FSN5T01</div>
+        <h2 class="chapter-title">Academic Integrity and Ethics in Science</h2>
+        <div class="chapter-meta">
+          <span>学术诚信与科学伦理</span><span>无先修课</span><span>Pass / Fail</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 课程要求">
+      <header>
+        <p class="eyebrow">FSN5T01 · 课程要求</p>
+        <h2>完成课程后，要能做到什么？</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>诚信与伦理</h3>
+          <ul>
+            <li>理解学术诚信与研究伦理的基本原则</li>
+            <li>避免捏造、篡改、抄袭等学术不端</li>
+            <li>认识人类与动物研究的预先伦理审批</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>AI 与科研</h3>
+          <ul>
+            <li>识别生成式 AI 的合理使用与误用</li>
+            <li>理解偏见、隐私和保密问题</li>
+            <li>在科学写作中透明、负责地使用 AI</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 前六节内容">
+      <header>
+        <p class="eyebrow">FSN5T01 · Sessions 01–06</p>
+        <h2>前半程：从科学方法到 ChatGPT</h2>
+      </header>
+      <ol class="content topic-list">
+        <li><strong>学术诚信与研究伦理</strong>原则、共识、惯例与社会契约</li>
+        <li><strong>科学研究方法</strong>有效性、可靠性与问责</li>
+        <li><strong>循证研究</strong>证据等级与实践指南</li>
+        <li><strong>人类与动物研究伦理</strong>REC、GCP、CONSORT、ARRIVE</li>
+        <li><strong>AI 与生成式 AI 研究</strong>CONSORT-AI、TRIPOD 系列指南</li>
+        <li><strong>ChatGPT 用于研究</strong>应用边界、合理使用与误用</li>
+      </ol>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 后六节内容">
+      <header>
+        <p class="eyebrow">FSN5T01 · Sessions 07–12</p>
+        <h2>后半程：识别不端与保护研究可信度</h2>
+      </header>
+      <ol class="content topic-list" start="7">
+        <li><strong>AI 与数据科学伦理</strong>偏见、隐私、保密</li>
+        <li><strong>科学出版中的抄袭</strong>抄袭、版权与 GenAI 风险</li>
+        <li><strong>抄袭案例</strong>真实出版物案例分析</li>
+        <li><strong>合作、贡献与引用</strong>ICMJE、CRediT 与引用操纵</li>
+        <li><strong>已撤稿文章</strong>撤稿机制及继续引用的风险</li>
+        <li><strong>学术诚信侦查</strong>论文工厂、掠夺性出版与 QRPs</li>
+      </ol>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 考核与时间">
+      <header>
+        <p class="eyebrow">FSN5T01 · 考核与投入</p>
+        <h2>39 小时 · 但考核版本需要确认</h2>
+      </header>
+      <div class="content grid-3">
+        <div class="panel"><div class="metric">12h</div><div class="metric-label">课堂讲授</div></div>
+        <div class="panel"><div class="metric">13h</div><div class="metric-label">自学</div></div>
+        <div class="panel"><div class="metric">13h</div><div class="metric-label">工作表</div></div>
+      </div>
+      <div class="content note">
+        官方文件前后不一致：考核表写“个人案例分析 100%”；说明段落写“在线工作表 45% + 期末考试 55%”。开课后以老师和教学平台最新版为准。
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 材料一">
+      <header>
+        <p class="eyebrow">FSN5T01 · 所需材料 1/2</p>
+        <h2>开放获取与核心电子书</h2>
+      </header>
+      <div class="content material-list">
+        <div class="material"><span class="status">OA</span><div><a class="material-title" href="https://royalsociety.org/-/media/policy/projects/science-in-the-age-of-ai/science-in-the-age-of-ai_report_web.pdf" target="_blank" rel="noopener">Science in the Age of AI</a><span class="detail">Royal Society，2024 · 官方 PDF，CC BY 4.0</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991022923520303411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Handbook of Bioethical Decisions, Volume II</a><span class="detail">Springer，2023 · PolyU 课程资源</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991023070782503411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Cheating Academic Integrity</a><span class="detail">Jossey-Bass / Wiley，2022</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991022787847703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Integrity of Scientific Research</a><span class="detail">Springer，2022</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991022369537603411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Handbook of Research Ethics and Scientific Integrity</a><span class="detail">Springer，2020</span></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5T01" aria-label="FSN5T01 材料二">
+      <header>
+        <p class="eyebrow">FSN5T01 · 所需材料 2/2</p>
+        <h2>其余参考书与开放论文</h2>
+      </header>
+      <div class="content material-list">
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991022290238903411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Ethics in Science</a><span class="detail">Springer，2019</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991007068819703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Handbook of Academic Integrity</a><span class="detail">Springer，2016 · 2023 版另有开放获取</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991019077119703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Scientific Integrity and Research Ethics</a><span class="detail">Springer · OneSearch 记录为 2017</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991005302079703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Research Ethics: A Philosophical Guide</a><span class="detail">Cambridge University Press，2012/2013</span></div></div>
+        <div class="material"><span class="status">OA</span><div><a class="material-title" href="https://doi.org/10.1080/14703297.2023.2190148" target="_blank" rel="noopener">Chatting and Cheating in the Era of ChatGPT</a><span class="detail">开放获取论文 · DOI 原文入口</span></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5011" aria-label="FSN5011 章节页">
+      <div class="content">
+        <p class="eyebrow">Chapter 02 · 6 credits</p>
+        <div class="chapter-code">FSN5011</div>
+        <h2 class="chapter-title">Food Safety Risk Analysis</h2>
+        <div class="chapter-meta"><span>食品安全风险分析</span><span>无先修课</span><span>总投入 218 小时</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5011" aria-label="FSN5011 课程要求">
+      <header>
+        <p class="eyebrow">FSN5011 · 课程要求</p>
+        <h2>围绕风险分析的三项核心能力</h2>
+      </header>
+      <div class="content grid-3">
+        <div class="panel"><h3>风险管理</h3><p class="subtitle">框架、决策、政策选项、不确定性与管理者职责</p></div>
+        <div class="panel"><h3>风险评估</h3><p class="subtitle">化学、微生物和物理危害的评估工具与组成</p></div>
+        <div class="panel"><h3>风险沟通</h3><p class="subtitle">目标、受众、风险认知、信息设计与实际沟通</p></div>
+      </div>
+      <div class="content note ok-note">学习形式包括讲授、讨论、练习、作业、案例研究和同伴学习；重点训练信息检索、问题解决与批判性思维。</div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5011" aria-label="FSN5011 考核要求">
+      <header>
+        <p class="eyebrow">FSN5011 · 考核与投入</p>
+        <h2>小组任务占 45% · 总学习 218 小时</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel assessment">
+          <div class="assessment-row"><span>测验</span><div class="bar"><span style="--value:25%"></span></div><strong>25%</strong></div>
+          <div class="assessment-row"><span>小组讨论</span><div class="bar"><span style="--value:10%"></span></div><strong>10%</strong></div>
+          <div class="assessment-row"><span>小组项目</span><div class="bar"><span style="--value:35%"></span></div><strong>35%</strong></div>
+          <div class="assessment-row"><span>个人作业</span><div class="bar"><span style="--value:30%"></span></div><strong>30%</strong></div>
+        </div>
+        <div class="panel">
+          <h3>时间分配</h3>
+          <ul>
+            <li>讲授 66 小时</li>
+            <li>辅导课 12 小时</li>
+            <li>作业 / 项目准备 50 小时</li>
+            <li>自学 90 小时</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5011" aria-label="FSN5011 所需材料">
+      <header>
+        <p class="eyebrow">FSN5011 · 所需材料</p>
+        <h2>两本参考书均有 PolyU 在线全文</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3><a href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=cdi_askewsholts_vlebooks_9781118626085&context=PC&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Risk Assessment</a></h3>
+          <p class="subtitle">Theory, Methods, and Applications</p>
+          <ul class="compact">
+            <li>Wiley，2011</li>
+            <li>英文电子书全文</li>
+            <li>另有中文译本在线访问</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><a href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991005488849703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Risk and Crisis Communications</a></h3>
+          <p class="subtitle">Methods and Messages</p>
+          <ul class="compact">
+            <li>Pamela Walaski，2011</li>
+            <li>全书在线访问</li>
+            <li>多个章节可单独阅读</li>
+          </ul>
+        </div>
+      </div>
+      <div class="content note ok-note"><strong>核心材料由老师课堂发放。</strong> 课程文件没有要求统一购买教材。</div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 章节页">
+      <div class="content">
+        <p class="eyebrow">Chapter 03 · 3 credits</p>
+        <div class="chapter-code">FSN5014</div>
+        <h2 class="chapter-title">International Food Standards, Laws and Regulations</h2>
+        <div class="chapter-meta"><span>国际食品标准、法律与法规</span><span>无先修课</span><span>总投入 108 小时</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 课程要求">
+      <header>
+        <p class="eyebrow">FSN5014 · 课程要求</p>
+        <h2>跨四个法域理解食品监管</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>要掌握</h3>
+          <ul>
+            <li>国际标准的制定原则及其与国内法的关系</li>
+            <li>美国、欧盟、中国内地和香港的监管体系</li>
+            <li>标签、添加剂及食源性危害相关立法</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>要完成</h3>
+          <ul>
+            <li>互动讲授与导读</li>
+            <li>行业 / 政府嘉宾讲座</li>
+            <li>食品企业本地经营或出口法定要求项目</li>
+            <li>小组展示及报告</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 教学单元">
+      <header>
+        <p class="eyebrow">FSN5014 · 教学单元</p>
+        <h2>从国际法规到本地经营案例</h2>
+      </header>
+      <ol class="content topic-list">
+        <li><strong>国际标准概览</strong>Codex、风险分析、贸易与国内立法</li>
+        <li><strong>美国</strong>FD&amp;C Act、FSMA、CFR、FDA 与 USDA</li>
+        <li><strong>欧洲</strong>欧盟食品法、EFSA 与成员国机构</li>
+        <li><strong>中国内地</strong>食品安全法、规章和国家标准</li>
+        <li><strong>香港</strong>第 132 章、第 612 章及附属法例</li>
+        <li><strong>案例研究</strong>本地经营、出口合规与行业分享</li>
+      </ol>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 考核要求">
+      <header>
+        <p class="eyebrow">FSN5014 · 考核与投入</p>
+        <h2>小组项目是主项：50%</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel assessment">
+          <div class="assessment-row"><span>测验</span><div class="bar"><span style="--value:20%"></span></div><strong>20%</strong></div>
+          <div class="assessment-row"><span>小组展示 + 报告</span><div class="bar"><span style="--value:50%"></span></div><strong>50%</strong></div>
+          <div class="assessment-row"><span>论文 / 反思报告</span><div class="bar"><span style="--value:30%"></span></div><strong>30%</strong></div>
+        </div>
+        <div class="panel">
+          <h3>108 小时</h3>
+          <ul>
+            <li>讲授 27 小时</li>
+            <li>研讨 / 辅导 12 小时</li>
+            <li>自学 24 小时</li>
+            <li>项目展示 / 报告 45 小时</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 书籍材料">
+      <header>
+        <p class="eyebrow">FSN5014 · 所需材料 1/2</p>
+        <h2>书籍：优先用新版电子书</h2>
+      </header>
+      <div class="content material-list">
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=cdi_askewsholts_vlebooks_9781118964484&context=PC&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Food Regulation: Law, Science, Policy, and Practice</a><span class="detail">课程列 2009 版；OneSearch 可访问 2016/2017 第二版全文</span></div></div>
+        <div class="material"><span class="status print">纸本</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991021296239703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Guide to Food Laws and Regulations</a><span class="detail">2005 第一版 · KF3870 .C87 2005</span></div></div>
+        <div class="material"><span class="status">在线</span><div><a class="material-title" href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991007469329703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Guide to US Food Laws and Regulations</a><span class="detail">2013 第二版 · PolyU 在线全文</span></div></div>
+        <div class="material"><span class="status missing">未找到</span><div><span class="material-title">《食品卫生法规知识实用手册》</span><span class="detail">张永慧、尹冬梅，2003 · 可尝试 HKALL / 馆际互借</span></div></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5014" aria-label="FSN5014 官方材料">
+      <header>
+        <p class="eyebrow">FSN5014 · 所需材料 2/2</p>
+        <h2>官方法规与标准：这些才是必备入口</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>香港</h3>
+          <ul class="compact">
+            <li><a href="https://www.cfs.gov.hk/english/food_leg/food_leg.html" target="_blank" rel="noopener">食物安全中心：食物法例 / 指引</a> <strong>Essential</strong></li>
+            <li><a href="https://www.elegislation.gov.hk/" target="_blank" rel="noopener">香港电子法例</a></li>
+            <li><a href="https://www.fehd.gov.hk" target="_blank" rel="noopener">食物环境卫生署</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>国际与海外</h3>
+          <ul class="compact">
+            <li><a href="https://www.fao.org/fao-who-codexalimentarius/" target="_blank" rel="noopener">Codex Alimentarius</a></li>
+            <li><a href="https://www.efsa.europa.eu/" target="_blank" rel="noopener">European Food Safety Authority</a></li>
+            <li><a href="https://www.fda.gov/food" target="_blank" rel="noopener">U.S. FDA · Food</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="content note">法规会持续更新：报告与作业应优先引用官方现行版本，并记录访问日期。</div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 章节页">
+      <div class="content">
+        <p class="eyebrow">Chapter 04 · 3 credits</p>
+        <div class="chapter-code">FSN5015</div>
+        <h2 class="chapter-title">Foodborne Chemical and Microbial Hazards</h2>
+        <div class="chapter-meta"><span>食源性化学与微生物危害：案例研究</span><span>无先修课</span><span>总投入 99 小时</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 课程要求">
+      <header>
+        <p class="eyebrow">FSN5015 · 课程要求</p>
+        <h2>理解危害、评估风险、认识检测技术</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>完成后要能</h3>
+          <ul>
+            <li>解释化学与微生物危害如何发生</li>
+            <li>讨论微生物毒性物质及其作用机制</li>
+            <li>评估重要致病微生物的人体风险</li>
+            <li>认识分析、生化及细胞检测技术</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>学习方式</h3>
+          <ul>
+            <li>讲授：建立核心知识</li>
+            <li>辅导课：复习与整合</li>
+            <li>案例：解决真实情境问题</li>
+            <li>小组展示 + 个人作业</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 教学单元">
+      <header>
+        <p class="eyebrow">FSN5015 · 教学单元</p>
+        <h2>七个案例主题</h2>
+      </header>
+      <ol class="content topic-list">
+        <li><strong>One Health</strong>把食品安全纳入多学科健康框架</li>
+        <li><strong>污染物与药物残留</strong>重金属、农药、抗生素及风险评估</li>
+        <li><strong>添加剂与加工毒物</strong>丙烯酰胺、致癌物等</li>
+        <li><strong>过敏与敏感反应</strong>过敏原、亚硫酸盐与代谢问题</li>
+        <li><strong>致病微生物</strong>禽流感、E. coli O157:H7、检测与控制</li>
+        <li><strong>食物中毒与疾病</strong>流行病学、法规与控制</li>
+        <li><strong>食品腐败</strong>影响因素、相关微生物和腐败指标</li>
+      </ol>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 考核要求">
+      <header>
+        <p class="eyebrow">FSN5015 · 考核与投入</p>
+        <h2>展示 40% · 练习 20% · 作业 40%</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel assessment">
+          <div class="assessment-row"><span>小组展示</span><div class="bar"><span style="--value:40%"></span></div><strong>40%</strong></div>
+          <div class="assessment-row"><span>课堂在线练习</span><div class="bar"><span style="--value:20%"></span></div><strong>20%</strong></div>
+          <div class="assessment-row"><span>个人作业</span><div class="bar"><span style="--value:40%"></span></div><strong>40%</strong></div>
+        </div>
+        <div class="panel">
+          <h3>99 小时</h3>
+          <ul>
+            <li>讲授 30 小时</li>
+            <li>辅导课 9 小时</li>
+            <li>自学 60 小时</li>
+          </ul>
+        </div>
+      </div>
+      <div class="content note">说明段落提到“测验、持续评估和考试”，但考核表没有单列考试。开课后应确认是否另设考试。</div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 所需书籍">
+      <header>
+        <p class="eyebrow">FSN5015 · 所需材料 1/2</p>
+        <h2>一本纸本 · 一本在线全文</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3><a href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991006155469703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Prescott’s Microbiology</a></h3>
+          <div class="metric" style="color:var(--warning)">纸本</div>
+          <ul class="compact">
+            <li>第 8 版，2011</li>
+            <li>QR41.2 .P74 2011</li>
+            <li>OneSearch 另有第 9–12 版记录</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3><a href="https://julac-hkpu.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma991015601829703411&context=L&vid=852JULAC_HKPU:HKPU&lang=en" target="_blank" rel="noopener">Toxicology</a></h3>
+          <div class="metric" style="color:var(--ok)">在线 + 纸本</div>
+          <ul class="compact">
+            <li>Academic Press，1999</li>
+            <li>PolyU 在线全文</li>
+            <li>纸本 RA1211 .T69 1999</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-chapter="FSN5015" aria-label="FSN5015 免费材料">
+      <header>
+        <p class="eyebrow">FSN5015 · 所需材料 2/2</p>
+        <h2>免费权威补充材料</h2>
+      </header>
+      <div class="content grid-2">
+        <div class="panel">
+          <h3>公共卫生与风险</h3>
+          <ul class="compact">
+            <li><a href="https://www.who.int/health-topics/food-safety" target="_blank" rel="noopener">WHO Food Safety</a></li>
+            <li><a href="https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs.html" target="_blank" rel="noopener">香港食安中心：风险评估研究</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>危害专题</h3>
+          <ul class="compact">
+            <li><a href="https://www.efsa.europa.eu/en/topics/topic/biological-hazards" target="_blank" rel="noopener">EFSA：Biological Hazards</a></li>
+            <li><a href="https://www.efsa.europa.eu/en/topics/topic/chemical-contaminants-food-feed" target="_blank" rel="noopener">EFSA：Chemical Contaminants</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="content note ok-note">四门课都没有明确要求统一购买教材。先登录 OneSearch，再从书目链接进入电子书；纸本热门课程书建议尽早预约。</div>
+      <p class="content source">资料依据：两份班级版 Markdown；课程文件更新时间为 2020 / 2024，馆藏检索日期为 2026-08-26。</p>
+    </section>
+  </main>
+
+  <div class="hint" aria-hidden="true">← → / 滚轮翻页 · 手机左右滑动</div>
+  <div class="pager" aria-label="当前页码"><span class="pager-current" id="currentPage">1</span><span class="pager-total" id="totalPages">/ 24</span></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <script>
+    (() => {
+      const deck = document.getElementById('deck');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const currentPage = document.getElementById('currentPage');
+      const totalPages = document.getElementById('totalPages');
+      const progressBar = document.getElementById('progressBar');
+      let index = 0;
+
+      const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) index = Math.min(slides.length - 1, Math.max(0, Number(hashMatch[1]) - 1));
+
+      function show(next) {
+        index = Math.min(slides.length - 1, Math.max(0, next));
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle('active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        currentPage.textContent = String(index + 1);
+        totalPages.textContent = `/ ${slides.length}`;
+        progressBar.style.width = `${((index + 1) / slides.length) * 100}%`;
+        history.replaceState(null, '', `#slide-${index + 1}`);
+        slides[index].scrollTop = 0;
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+          event.preventDefault();
+          show(index + 1);
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+          show(index - 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          show(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          show(slides.length - 1);
+        }
+      });
+
+      let wheelDelta = 0;
+      let wheelReady = true;
+      let wheelIdleTimer;
+
+      document.addEventListener('wheel', (event) => {
+        if (event.ctrlKey) return;
+        event.preventDefault();
+
+        clearTimeout(wheelIdleTimer);
+        wheelIdleTimer = setTimeout(() => {
+          wheelDelta = 0;
+          wheelReady = true;
+        }, 180);
+
+        if (!wheelReady) return;
+
+        const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+        wheelDelta += event.deltaY * multiplier;
+        if (Math.abs(wheelDelta) < 48) return;
+
+        show(index + (wheelDelta > 0 ? 1 : -1));
+        wheelDelta = 0;
+        wheelReady = false;
+      }, { passive: false });
+
+      let swipe = null;
+      let suppressClick = false;
+
+      deck.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !event.isPrimary) return;
+        swipe = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startedAt: performance.now(),
+          horizontal: false
+        };
+      });
+
+      deck.addEventListener('pointermove', (event) => {
+        if (!swipe || event.pointerId !== swipe.pointerId) return;
+
+        const deltaX = event.clientX - swipe.startX;
+        const deltaY = event.clientY - swipe.startY;
+        if (!swipe.horizontal) {
+          if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
+          if (Math.abs(deltaX) <= Math.abs(deltaY) * 1.15) {
+            swipe = null;
+            return;
+          }
+          swipe.horizontal = true;
+          deck.setPointerCapture?.(event.pointerId);
+        }
+
+        event.preventDefault();
+      }, { passive: false });
+
+      deck.addEventListener('pointerup', (event) => {
+        if (!swipe || event.pointerId !== swipe.pointerId) return;
+
+        const deltaX = event.clientX - swipe.startX;
+        const deltaY = event.clientY - swipe.startY;
+        const elapsed = Math.max(1, performance.now() - swipe.startedAt);
+        const velocity = Math.abs(deltaX) / elapsed;
+        const threshold = Math.min(88, Math.max(50, innerWidth * 0.14));
+        const shouldTurn = swipe.horizontal
+          && Math.abs(deltaX) > Math.abs(deltaY) * 1.15
+          && (Math.abs(deltaX) >= threshold || (Math.abs(deltaX) >= 24 && velocity >= 0.55));
+
+        if (swipe.horizontal) {
+          event.preventDefault();
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 0);
+        }
+        if (shouldTurn) show(index + (deltaX < 0 ? 1 : -1));
+        swipe = null;
+      });
+
+      deck.addEventListener('pointercancel', () => { swipe = null; });
+      deck.addEventListener('click', (event) => {
+        if (!suppressClick) return;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+
+      show(index);
+    })();
+  </script>
+</body>
+</html>
